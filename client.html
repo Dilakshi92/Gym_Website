@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Registration</title>
+    <style>
+        :root {
+            --primary: #021f5e; /* Updated primary color (green) */
+            --primary-dark: #388e3c; /* Darker green for hover */
+            --text-dark: #333333; /* Dark text for better readability */
+            --text-light: #757575; /* Light text for labels */
+            --bg-light: #f4f4f4; /* Light background for inputs */
+            --bg-white: #ffffff; /* White background for card */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e8f5e9; /* Light greenish background */
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text-dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.1);
+            overflow: hidden;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1);
+        }
+
+        .card-header {
+            background: var(--primary);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .card-header h2 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background-color: var(--bg-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--bg-white);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .floating-label {
+            position: relative;
+        }
+
+        .floating-label .form-control {
+            padding: 1rem 1rem 0.5rem;
+            height: 3.5rem;
+        }
+
+        .floating-label label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            color: var(--text-light);
+        }
+
+        .floating-label .form-control:focus ~ label,
+        .floating-label .form-control:not(:placeholder-shown) ~ label {
+            transform: translateY(-0.5rem) scale(0.85);
+            color: var(--primary);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .card-header, .card-body {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            animation: fadeUp 0.4s ease forwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+
+        .btn-wrapper {
+            animation: fadeUp 0.4s ease forwards;
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2>Fitness Registration</h2>
+                <p>Join our community today</p>
+            </div>
+            <div class="card-body">
+                <form action="client_register.php" method="post">
+                    <div class="form-group floating-label">
+                        <input type="text" class="form-control" id="name" name="name" placeholder=" " required>
+                        <label for="name">Full Name</label>
+                    </div>
+                    
+                    <div class="form-group floating-label">
+                        <input type="number" class="form-control" id="age" name="age" placeholder=" " required>
+                        <label for="age">Age</label>
+                    </div>
+                    
+                    <div class="form-group floating-label">
+                        <input type="email" class="form-control" id="email" name="email" placeholder=" " required>
+                        <label for="email">Email Address</label>
+                    </div>
+                    
+                    <div class="form-group floating-label">
+                        <input type="tel" class="form-control" id="phone" name="phone" placeholder=" " required>
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    
+                    <div class="form-group floating-label">
+                        <input type="text" class="form-control" id="address" name="address" placeholder=" " required>
+                        <label for="address">Address</label>
+                    </div>
+                    
+                    <div class="btn-wrapper">
+                        <button type="submit" class="btn">Complete Registration</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
