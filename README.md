@@ -24,8 +24,4 @@ This project is designed to showcase gym services, trainers, classes, and member
 🔹 **PHP** – Backend logic and database interaction  
 🔹 **MySQL** – Membership data storage and management  
 
----
 
-## 📂 Project Structure
-
-# Gym_Website
